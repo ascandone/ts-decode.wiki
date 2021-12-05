@@ -47,40 +47,36 @@ string.andThen(stringToInt).decode("abc") // => 🟥 "Cannot parse \"abc\" as in
 ##### `decoder.required`
 > Represents a mandatory field in a object. Used with the [`object(specs)`](#objectspecs) decoder
 ```ts
-object({ x: string.required })
-  .decode({ x: "x" }) // =>  ✅ { x: "x" }
-
-object({ x: string.required })
-  .decode({ x: 42 }) // =>  🟥
-  
-object({ x: string.required })
-  .decode({ }) // =>  🟥
+//  Decoder<{ x: string }>
+const decoder = object({ x: string.required })
+decoder.decode({ x: "str" }) // =>  ✅ { x: "str" }
+decoder.decode({ x: 42 }) // =>  🟥
+decoder.decode({ }) // =>  🟥
+decoder.decode({ x: undefined }) // =>  🟥
+decoder.decode({ x: null }) // =>  🟥
 ```
 
 ##### `decoder.optional`
 > Represents an optional field in a object. Used with the [`object(specs)`](#objectspecs) decoder
 
 ```ts
-object({ x: string.optional })
-  .decode({ x: "x" }) // =>  ✅ { x: "x" }
-
-object({ x: string.optional })
-  .decode({ x: 42 }) // =>  🟥
-  
-object({ x: string.optional })
-  .decode({ }) // =>  ✅ { }
+//  Decoder<{ x?: string | undefined }>
+const decoder = object({ x: string.optional })
+decoder.decode({ x: "str" }) // =>  ✅ { x: "str" }
+decoder.decode({ x: 42 }) // =>  🟥
+decoder.decode({ }) // =>  ✅ { }
+decoder.decode({ x: undefined }) // =>  🟥
+decoder.decode({ x: null }) // =>  🟥
 ```
 
 ##### `decoder.default(value)`
 > Represents an required field in a object, but instead of failing when field is not present, the given value is used. Used with the [`object(specs)`](#objectspecs) decoder
 
 ```ts
-object({ x: string.default("NONE") })
-  .decode({ x: "x" }) // =>  ✅ { x: "x" }
-
-object({ x: string.default("NONE") })
-  .decode({ x: 42 }) // =>  🟥
-  
-object({ x: string.default("NONE") })
-  .decode({ }) // =>  ✅ { x: "NONE" }
+const decoder = object({ x: string.default("NONE") })
+decoder.decode({ x: "str" }) // =>  ✅ { x: "str" }
+decoder.decode({ x: 42 }) // =>  🟥
+decoder.decode({ }) // =>  ✅ { x: "NONE" }
+decoder.decode({ x: undefined }) // =>  🟥
+decoder.decode({ x: null }) // =>  🟥
 ```
