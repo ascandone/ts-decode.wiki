@@ -4,8 +4,8 @@
 > Decodes a `number`
 
 ```ts
-number.decode(42) => ✅ 42
-number.decode("42") => 🟥 "Expected a number, got `"42"` instead"
+number.decode(42) // => ✅ 42
+number.decode("42") // => 🟥 "Expected a number, got `"42"` instead"
 ```
 
 ##### `string`
@@ -22,8 +22,8 @@ number.decode("42") => 🟥 "Expected a number, got `"42"` instead"
 > Decodes the value `null`
 
 ```ts
-number.decode(42) => ✅ 42
-number.decode("42") => 🟥 "Expected a number, got `"42"` instead"
+number.decode(42) // => ✅ 42
+number.decode("42") // => 🟥 "Expected a number, got `"42"` instead"
 ```
 
 
@@ -36,11 +36,53 @@ number.decode("42") => 🟥 "Expected a number, got `"42"` instead"
 never("invalid value").decode(42) // => 🟥 "invalid value"
 ```
 
+##### `of(value)`
+> A decode that always succeeds yielding the given value.
+```ts
+of(42).decode("ignored value") // => ✅ 42
+```
+
 ##### `unknown`
 > Leave the value as it is without making any assumptions about its type. Useful for dealing with types later
 ```ts
-unknown.decode([1, 2, 3]) => ✅
+unknown.decode([1, 2, 3]) // => ✅ [1, 2, 3]
 ```
 
 ##### `hardcoded(literal)`
 > Decodes an exact value. Useful in combination with `oneOf` for creating enums.
+
+
+## Higher order decoders
+
+##### `array(decoder)`
+> Decodes an array using the given decoder
+```ts
+array(number).decode([1, 2, 3]) // => ✅ [1, 2, 3]
+array(number).decode([1, null, 3]) // => 🟥
+```
+
+##### `object(specs)`
+> Decodes a object with certain fields
+
+
+##### `dict(decoder)`
+> Given a `Decoder<T>`, decodes a object as a `string -> T` map. Useful when keys are not statically known
+```ts
+dict(number).decode({ x: 0, y: 1 }) // => ✅ { x: 0, y: 1 }
+dict(number).decode({ x: 0, y: "str" }) // => 🟥
+```
+
+##### `lazy(decoderSupplier)`
+> Wraps a decode into a thunk. Useful for creating decoders for recursive data structures
+```ts
+type Tree = {
+  label: string;
+  children: Tree[];
+};
+
+const treeDecoder: Decoder<Tree> = object({
+  label: string.required,
+  children: lazy(() => array(treeDecoder)).required,
+});
+
+```
