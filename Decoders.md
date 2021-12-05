@@ -62,8 +62,7 @@ array(number).decode([1, null, 3]) // => 🟥
 ```
 
 ##### `object(specs)`
-> Decodes a object with certain fields
-
+> Decodes a object with knows fields.
 
 ##### `dict(decoder)`
 > Given a `Decoder<T>`, decodes a object as a `string -> T` map. Useful when keys are not statically known
