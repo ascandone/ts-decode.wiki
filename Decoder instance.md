@@ -46,11 +46,41 @@ string.andThen(stringToInt).decode("abc") // => 🟥 "Cannot parse \"abc\" as in
 
 ##### `decoder.required`
 > Represents a mandatory field in a object. Used with the [`object(specs)`](#objectspecs) decoder
+```ts
+object({ x: string.required })
+  .decode({ x: "x" }) // =>  ✅ { x: "x" }
 
+object({ x: string.required })
+  .decode({ x: 42 }) // =>  🟥
+  
+object({ x: string.required })
+  .decode({ }) // =>  🟥
+```
 
 ##### `decoder.optional`
 > Represents an optional field in a object. Used with the [`object(specs)`](#objectspecs) decoder
 
+```ts
+object({ x: string.optional })
+  .decode({ x: "x" }) // =>  ✅ { x: "x" }
+
+object({ x: string.optional })
+  .decode({ x: 42 }) // =>  🟥
+  
+object({ x: string.optional })
+  .decode({ }) // =>  ✅ { }
+```
 
 ##### `decoder.default(value)`
 > Represents an required field in a object, but instead of failing when field is not present, the given value is used. Used with the [`object(specs)`](#objectspecs) decoder
+
+```ts
+object({ x: string.default("NONE") })
+  .decode({ x: "x" }) // =>  ✅ { x: "x" }
+
+object({ x: string.default("NONE") })
+  .decode({ x: 42 }) // =>  🟥
+  
+object({ x: string.default("NONE") })
+  .decode({ }) // =>  ✅ { x: "NONE" }
+```
