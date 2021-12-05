@@ -45,7 +45,7 @@ string.andThen(stringToInt).decode("abc") // => 🟥 "Cannot parse \"abc\" as in
 ## `object()` fields
 
 ##### `decoder.required`
-> Represents a mandatory field in a object. Used with the [`object(specs)`](#objectspecs) decoder
+> Represents a mandatory field in a object. Used with the [`object(specs)`](Decoders#objectspecs) decoder
 ```ts
 //  Decoder<{ x: string }>
 const decoder = object({ x: string.required })
@@ -57,7 +57,7 @@ decoder.decode({ x: null }) // =>  🟥
 ```
 
 ##### `decoder.optional`
-> Represents an optional field in a object. Used with the [`object(specs)`](#objectspecs) decoder
+> Represents an optional field in a object. Used with the [`object(specs)`](Decoders#objectspecs) decoder
 
 ```ts
 //  Decoder<{ x?: string | undefined }>
@@ -70,7 +70,7 @@ decoder.decode({ x: null }) // =>  🟥
 ```
 
 ##### `decoder.default(value)`
-> Represents an required field in a object, but instead of failing when field is not present, the given value is used. Used with the [`object(specs)`](#objectspecs) decoder
+> Represents an required field in a object, but instead of failing when field is not present, the given value is used. Used with the [`object(specs)`](Decoders#objectspecs) decoder
 
 ```ts
 const decoder = object({ x: string.default("NONE") })

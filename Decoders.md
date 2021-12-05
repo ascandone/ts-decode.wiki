@@ -62,7 +62,16 @@ array(number).decode([1, null, 3]) // => 🟥
 ```
 
 ##### `object(specs)`
-> Decodes a object with knows fields.
+> Decodes a object with known fields. See [required](Decoder-instance#decoderrequired), [optional](Decoder-instance#decoderoptional), and [value](Decoder-instance#decoderdefaultvalue) field types
+
+```ts
+const person = object({
+  name: string.required,
+  id: number.required,
+})
+
+person.decode({ name: "john doe", id: 11234 }) // => ✅
+```
 
 ##### `dict(decoder)`
 > Given a `Decoder<T>`, decodes a object as a `string -> T` map. Useful when keys are not statically known
