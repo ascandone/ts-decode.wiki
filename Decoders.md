@@ -22,13 +22,16 @@ number.decode("42") // => 🟥 "Expected a number, got `\"42\"` instead"
 > Decodes the value `null`
 
 ```ts
-number.decode(42) // => ✅ 42
-number.decode("42") // => 🟥 "Expected a number, got `\"42\"` instead"
+null_.decode(null) // => ✅ null
+null_.decode(undefined) // => 🟥 "Expected null, got undefined instead"
 ```
-
 
 ##### `undefined_`
 > Decodes the value `undefined`
+```ts
+undefined_.decode(undefined) // => ✅ undefined
+undefined_decode(null) // => 🟥 "Expected undefined, got null instead"
+```
 
 ##### `never(string)`
 > A decoder that never succeeds
