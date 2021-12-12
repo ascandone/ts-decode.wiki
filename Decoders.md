@@ -1,3 +1,25 @@
+##### `Infer<T>`
+> Utility type useful for extracting the return type of a Decoder
+
+```ts
+const decoder = object({
+  x: number.required,
+  y: string.optional,
+})
+
+
+type MyType = Infer<typeof decoder>
+
+/*
+Inferred as:
+
+{
+  x: number,
+  y?: string | undefined  
+}
+*/
+```
+
 ## Primitives
 
 ##### `number`

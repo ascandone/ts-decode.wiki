@@ -1,3 +1,11 @@
+##### `Decoder<T>`
+> A type representing a decoder returning a type `Result<T>`. Note `T` is the output type, not necessarily the input type
+
+```ts
+number // : Decoder<number>
+number.map(num => (num + 10).toString()) // Decoder<string>
+```
+
 ## Decode
 
 ##### `decoder.decode(value)`
