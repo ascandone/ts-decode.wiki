@@ -1,13 +1,22 @@
 ## Decode
 
 ##### `decoder.decode(value)`
-> TODO
+> Run the decode through the given value (of unknown type) and produce a [`Result<T>`](Decoders#objectspecs)
 
 ##### `decoder.decodeString(str)`
-> TODO
+> Like [`decoder.decode()`](#decoderdecodevalue), but applies `JSON.parse()` before
+
+
+```ts
+number.decodeString("42") // => ✅ 42
+number.decodeString(`"42"`) // => 🟥 "Expected a number, got \"42\" instead"
+
+```
 
 ##### `decoder.decodeUnsafeThrow(value)`
-> TODO
+> Like [`decoder.decode()`](#decoderdecode), but instead of returning a `Result`, directly returns the decoded value, or throws an error on failure
+
+> ⚠️ throwing errors defeats the whole purpose of type soundness. [`decoder.decode()`](#decoderdecode) is generally preferable.
 
 
 ## Transform
